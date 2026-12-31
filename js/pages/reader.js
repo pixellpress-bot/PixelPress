@@ -1,8 +1,8 @@
-// One reader for novels and scripts. Only scripts get the Copy button.
+// One reader for novels and scripts, same layout. Only scripts get the Copy button.
 import { el, CATEGORIES, readStore, writeStore } from "../utils.js";
 import { icon } from "../icons.js";
 import { getProducts, getChapterList, getChapter } from "../api.js";
-import { markdownBlocks, inline, stateBox, errorBox, skeletons, toast } from "../components.js";
+import { markdownBlocks, stateBox, errorBox, skeletons, toast } from "../components.js";
 import { setMeta } from "../shell.js";
 import { track } from "../analytics.js";
 import { render } from "../router.js";
@@ -10,19 +10,6 @@ import { notFoundPage } from "./not-found.js";
 
 const PREFS_KEY = "pp_reader";
 const progressKey = (id) => `pp_progress_${id}`;
-
-// Script layout: scene headings, CHARACTER cues, (directions), dialogue, action.
-function scriptBlocks(content) {
-  return (content || "").replace(/\r\n/g, "\n").split(/\n{2,}/).filter((b) => b.trim()).map((block) => {
-    const lines = block.split("\n");
-    const first = lines[0].trim();
-    if (/^(INT|EXT|INT\/EXT)[. ]/.test(first)) return el("div", {}, el("p", { class: "scene" }, block));
-    const isCue = lines.length > 1 && first.length <= 40 && /\p{Lu}/u.test(first) && first === first.toLocaleUpperCase();
-    if (!isCue) return el("div", {}, el("p", {}, inline(block)));
-    return el("div", {}, el("p", { class: "cue" }, first), lines.slice(1).map((line) =>
-      el("p", { class: /^\(.*\)$/.test(line.trim()) ? "parenthetical" : "dialogue" }, inline(line))));
-  });
-}
 
 export function readerPage(category) {
   return async (context) => {
@@ -129,7 +116,7 @@ export function readerPage(category) {
       }
       if (mine !== loadNumber || !isCurrent()) return;
 
-      content.replaceChildren(...(chapter.content_format === "script" ? scriptBlocks(chapter.content) : markdownBlocks(chapter.content)));
+      content.replaceChildren(...markdownBlocks(chapter.content));
       // Do not restore an old position if the chapter text has changed since.
       const samePlace = restore && saved?.chapterId === chapter.id && saved.updatedAt === chapter.updated_at;
       if (samePlace && saved.block > 0) content.children[saved.block]?.scrollIntoView();
