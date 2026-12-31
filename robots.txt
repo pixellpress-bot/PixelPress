@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /cart
 # After choosing the real domain, add:  Sitemap: https://YOUR_DOMAIN/sitemap.xml
+Sitemap: https://pixellpress.vercel.app/sitemap.xml
