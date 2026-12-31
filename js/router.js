@@ -28,18 +28,39 @@ export function navigate(path) {
   return render();
 }
 
+function find(path) {
+  for (const [pattern, handler] of routes) {
+    const match = path.match(pattern);
+    if (match) return { match, page: handler };
+  }
+  return { match: null, page: notFound };
+}
+
+const currentPath = () => location.pathname.replace(/\/+$/, "") || "/";
+
+// Redraws the page off screen, then swaps it in: no flash and no jump to the top.
+export async function refresh() {
+  const current = ++token;
+  const path = currentPath();
+  const { match, page } = find(path);
+  const view = document.createElement("div");
+  const isCurrent = () => current === token;
+  const dispose = await page({ view, params: match?.slice(1) || [], path, isCurrent });
+  if (!isCurrent()) { dispose?.(); return; }
+  const position = window.scrollY;
+  cleanup?.();
+  cleanup = typeof dispose === "function" ? dispose : null;
+  document.getElementById("main").replaceChildren(view);
+  window.scrollTo(0, position);
+}
+
 export async function render(first = false) {
   const current = ++token;
   cleanup?.();
   cleanup = null;
 
-  const path = location.pathname.replace(/\/+$/, "") || "/";
-  let match = null;
-  let page = notFound;
-  for (const [pattern, handler] of routes) {
-    match = path.match(pattern);
-    if (match) { page = handler; break; }
-  }
+  const path = currentPath();
+  const { match, page } = find(path);
 
   const view = document.createElement("div");
   const main = document.getElementById("main");

@@ -1,7 +1,9 @@
 // Entry point: builds the shell, then starts client-side routing.
 import { IS_PREVIEW } from "./config.js";
 import { buildShell, onRouteChange, loadCounts } from "./shell.js";
-import { startRouter } from "./router.js";
+import { startRouter, refresh } from "./router.js";
+import { startLive } from "./live.js";
+import { clearCache } from "./api.js";
 import { track } from "./analytics.js";
 import { homePage } from "./pages/home.js";
 import { cataloguePage } from "./pages/catalogue.js";
@@ -37,6 +39,16 @@ function showPreviewBanner() {
   banner.hidden = false;
 }
 
+// Never redraw under someone who is reading, typing, searching or downloading.
+function busy() {
+  const main = document.getElementById("main");
+  return /\/read\/?$|^\/(cart|contact)\/?$/.test(location.pathname)
+    || Boolean(document.querySelector("dialog[open]"))
+    || document.activeElement?.matches("input, textarea, select")
+    || Boolean(main.querySelector("input[type=search]")?.value)
+    || main.querySelectorAll(".grid > *").length > 24;
+}
+
 try {
   buildShell();
   if (IS_PREVIEW) showPreviewBanner();
@@ -46,6 +58,11 @@ try {
     track("page_view");
   });
   splash.remove(); // pages show their own light loading states
+  startLive(["site"], () => {
+    clearCache();
+    loadCounts();
+    if (!busy()) refresh();
+  });
 } catch (error) {
   console.error(error);
   document.getElementById("splash-message").textContent = "PIXELPRESS could not start.";
