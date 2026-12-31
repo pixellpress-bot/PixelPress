@@ -1,7 +1,7 @@
 // Reusable UI pieces shared by the pages.
 import { el, CATEGORIES, STATUS_LABELS, canAdd } from "./utils.js";
 import { icon } from "./icons.js";
-import { assetUrl } from "./api.js";
+import { assetUrl, getSettings } from "./api.js";
 import { addToCart, inCart } from "./store.js";
 import { track } from "./analytics.js";
 
@@ -15,9 +15,13 @@ export function toast(message) {
 }
 
 export function brand() {
-  return el("a", { href: "/", class: "brand" },
-    el("img", { src: "/assets/images/pixelpress-logo.png", alt: "", width: "32", height: "32" }),
-    "PIXELPRESS");
+  const logo = el("img", { src: "/assets/images/pixelpress-logo.png", alt: "", width: "32", height: "32" });
+  // Use the logo uploaded in the Admin Dashboard, when there is one.
+  getSettings().then((settings) => {
+    const src = assetUrl(settings.logo_path);
+    if (src) logo.src = src;
+  }).catch(() => { /* keep the default logo */ });
+  return el("a", { href: "/", class: "brand" }, logo, "PIXELPRESS");
 }
 
 // Image with a neutral fallback when missing or broken.

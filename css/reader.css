@@ -1,7 +1,7 @@
 /* The reader keeps its own light/dark page colours */
 .reader { max-width: 72ch; margin: 0 auto; }
-.reader[data-reader-theme="light"] .reader-content { --text: #102a52; --text-soft: #1c3359; background: #ffffff; }
-.reader[data-reader-theme="dark"] .reader-content { --text: #ffffff; --text-soft: #eaf1fb; background: #071027; }
+.reader[data-reader-theme="light"] .reader-content { --text: #023047; --text-soft: #023047; background: #F8F9FA; }
+.reader[data-reader-theme="dark"] .reader-content { --text: #F8F9FA; --text-soft: #F8F9FA; background: #023047; }
 
 .reader-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
 .reader-bar select { flex: 1 1 180px; min-width: 0; }

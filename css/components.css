@@ -18,7 +18,7 @@
 .btn:hover { filter: brightness(1.12); }
 .btn:active { filter: brightness(0.95); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.btn-primary { border: 2px solid var(--accent); }
 .btn-ghost { background: transparent; border-color: transparent; }
 .btn-icon { width: 44px; padding: 0; }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }

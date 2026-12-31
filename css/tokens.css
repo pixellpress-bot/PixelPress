@@ -1,7 +1,5 @@
-/* Design tokens. Light theme: blue and white. Dark theme: dark blue. */
+/* Design tokens. Light theme: navy on #F8F9FA. Dark theme: #F8F9FA on navy. #8ECAE6 for borders and buttons. */
 :root {
-  --accent: #a65b37;
-
   --font-body: "Manrope", system-ui, sans-serif;
   --font-display: "Fredoka", "Manrope", sans-serif;
 
@@ -25,32 +23,24 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --brand: #1d4f91;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #eaf1fb;
-  --border: #b9cbe8;
-  --text: #102a52;
-  --text-soft: #2b456d;
+  --brand: #F8F9FA;
+  --bg: #F8F9FA;
+  --surface: #F8F9FA;
+  --surface-2: #F8F9FA;
+  --border: #8ECAE6;
+  --text: #023047;
+  --text-soft: #023047;
+  --accent: #8ECAE6;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --brand: #102347;
-  --bg: #0a1530;
-  --surface: #102347;
-  --surface-2: #183061;
-  --border: #335089;
-  --text: #ffffff;
-  --text-soft: #eaf1fb;
-}
-
-/* Blue areas always use white text, in both themes */
-.sidebar, .drawer-panel, .site-footer, .toast {
-  --surface: transparent;
-  --surface-2: rgb(255 255 255 / 0.14);
-  --border: rgb(255 255 255 / 0.4);
-  --text: #ffffff;
-  --text-soft: #eaf1fb;
-  color: var(--text);
+  --brand: #023047;
+  --bg: #023047;
+  --surface: #023047;
+  --surface-2: #023047;
+  --border: #8ECAE6;
+  --text: #F8F9FA;
+  --text-soft: #F8F9FA;
+  --accent: #8ECAE6;
 }

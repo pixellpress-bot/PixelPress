@@ -1,8 +1,13 @@
 .page-head { margin-bottom: var(--space-5); }
 
-/* Home — image is the hero background; no frame, no fixed height/width */
+/* Home — full-width, tall hero: the picture is the background, the text sits on top */
+.page-frame { container-type: inline-size; }
 .hero {
   position: relative;
+  /* stretch past the page padding to both edges, with no frame */
+  margin: calc(-1 * var(--space-4)) calc(50% - 50cqi) 0;
+  min-height: 80vh;
+  min-height: 80svh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -22,12 +27,15 @@
   background: linear-gradient(to top, rgb(10 30 66 / 0.92), rgb(10 30 66 / 0.3));
 }
 .hero-text {
-  color: #ffffff;
+  color: #F8F9FA;
   position: relative;
   max-width: 640px;
   padding: var(--space-6);
 }
 .hero-text h1 { font-size: clamp(2rem, 5vw, 4rem); }
+@media (min-width: 1024px) {
+  .hero { margin-top: calc(-1 * var(--space-8)); min-height: 90vh; }
+}
 
 .section { margin-top: var(--space-10); }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
