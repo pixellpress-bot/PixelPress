@@ -27,7 +27,8 @@ function navList() {
   return el("nav", { "aria-label": "Main" }, el("ul", { class: "nav-list" },
     NAV.map(([href, label, iconName, key]) => el("li", {},
       el("a", { href, class: "nav-link" }, icon(iconName), el("span", {}, label),
-        key && el("span", { class: "nav-count", "data-count": key }, String(countFor(key))))))));
+        // Only the cart shows a number.
+        key === "cart" && el("span", { class: "nav-count", "data-count": key }, String(countFor(key))))))));
 }
 
 function utilityNav() {
@@ -126,5 +127,5 @@ export function setMeta(title, description = DEFAULT_DESCRIPTION, { index = true
   set('meta[property="og:title"]', "meta", { property: "og:title", content: fullTitle });
   set('meta[property="og:description"]', "meta", { property: "og:description", content: description });
   set('meta[property="og:url"]', "meta", { property: "og:url", content: url });
-  set('meta[property="og:image"]', "meta", { property: "og:image", content: new URL(image || "/assets/images/share-preview.png", location.origin).href });
+  set('meta[property="og:image"]', "meta", { property: "og:image", content: new URL(image || "/share-preview.jpg", location.origin).href });
 }
