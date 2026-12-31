@@ -1,0 +1,56 @@
+/* Design tokens. Light theme: blue and white. Dark theme: dark blue. */
+:root {
+  --accent: #a65b37;
+
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Fredoka", "Manrope", sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --sidebar-width: 248px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --brand: #1d4f91;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eaf1fb;
+  --border: #b9cbe8;
+  --text: #102a52;
+  --text-soft: #2b456d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand: #102347;
+  --bg: #0a1530;
+  --surface: #102347;
+  --surface-2: #183061;
+  --border: #335089;
+  --text: #ffffff;
+  --text-soft: #eaf1fb;
+}
+
+/* Blue areas always use white text, in both themes */
+.sidebar, .drawer-panel, .site-footer, .toast {
+  --surface: transparent;
+  --surface-2: rgb(255 255 255 / 0.14);
+  --border: rgb(255 255 255 / 0.4);
+  --text: #ffffff;
+  --text-soft: #eaf1fb;
+  color: var(--text);
+}
